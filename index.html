@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#2D2D2A" />
+    <link rel="manifest" href="manifest.json" />
+    <title>40 Days Habit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              warm: {
+                50: '#FDFCF8',
+                100: '#F5F5F0',
+                200: '#EBEBE0',
+                900: '#2D2D2A',
+              },
+              navy: {
+                800: '#1e293b', // Card bg dark
+                900: '#0f172a', // Main bg dark
+              },
+              accent: {
+                DEFAULT: '#749F82', // Muted green
+                dark: '#4A7C59',
+              },
+              missed: {
+                DEFAULT: '#A3A3A3', // Muted gray for missed
+                red: '#C28E8E'
+              },
+              flow: {
+                 DEFAULT: '#749F82', // Same as accent
+                 bg: 'rgba(116, 159, 130, 0.2)'
+              },
+              resistance: {
+                 DEFAULT: '#E09F3E', // Warm Orange
+                 bg: 'rgba(224, 159, 62, 0.2)'
+              },
+              return: {
+                 DEFAULT: '#5E81AC', // Muted Blue
+                 bg: 'rgba(94, 129, 172, 0.2)'
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            animation: {
+              'fade-slide': 'fadeSlide 0.5s ease-in-out forwards',
+              'fade-in': 'fadeIn 0.3s ease-out forwards',
+            },
+            keyframes: {
+              fadeSlide: {
+                '0%': { opacity: '0', transform: 'translateY(12px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior-y: none;
+        user-select: none;
+      }
+      /* Hide scrollbar for clean UI */
+      ::-webkit-scrollbar {
+        width: 0px;
+        background: transparent;
+      }
+      .animate-page-enter {
+        animation: fadeSlide 0.5s ease-in-out forwards;
+      }
+      /* Stagger delays */
+      .delay-100 { animation-delay: 100ms; }
+      .delay-200 { animation-delay: 200ms; }
+      .delay-300 { animation-delay: 300ms; }
+      .delay-400 { animation-delay: 400ms; }
+      .delay-500 { animation-delay: 500ms; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0"
+  }
+}
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(req => console.log('SW Registered'))
+        .catch(err => console.log('SW Error', err));
+    });
+  }
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-warm-50 dark:bg-navy-900 text-warm-900 dark:text-warm-100 transition-colors duration-300">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
